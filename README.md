@@ -5,6 +5,8 @@ Accounting software for accounting firms. Windows 10 / 11 (64-bit). Nothing else
 
 ## [⬇ ดาวน์โหลด / Download](https://github.com/tumngobTH/sjr-accounting-trial-download/releases/latest/download/SJR-Accounting-Trial-Download.exe)
 
+## [📘 คู่มือการใช้งาน / User manual](manual/README.md)
+
 ### ติดตั้ง
 
 1. ดาวน์โหลดไฟล์แล้วดับเบิลคลิก
