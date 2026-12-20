@@ -67,6 +67,8 @@ select{font:inherit;font-size:16px;padding:7px 10px;border:1px solid #c5d2e6;bor
 .body{padding:0 18px 14px 76px;color:var(--ink);font-size:16.5px}
 .cm{border-left:3px solid var(--green);padding:2px 0 2px 12px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .cm small{display:block;color:var(--mute)}
+.road .item{border-left:5px solid var(--blue)}
+.road .item.s-building,.road .item.s-testing{border-left-color:#e0a800}
 .empty,.status{color:var(--mute);padding:10px 2px}
 footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var(--mute);font-size:15px;text-align:center;margin-top:20px}
 @media(max-width:640px){h1{font-size:30px}.body{padding-left:18px}.tools a{display:none}body{font-size:17px}}
@@ -85,6 +87,12 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
 <main class="wrap">
   <h1 data-t="h1">แจ้งปัญหา / ขอฟีเจอร์</h1>
   <p class="sub" data-t="lead">บอกเราได้เลยว่าโปรแกรมมีปัญหาตรงไหน หรืออยากให้เพิ่มอะไร ไม่ต้องมีบัญชี GitHub และดูความคืบหน้าได้ที่หน้านี้</p>
+
+  <section aria-labelledby="roadTitle">
+    <h2 id="roadTitle" data-t="roadH">สิ่งที่อยู่ในแผนของเรา</h2>
+    <p class="sub" data-t="roadSub">ฟีเจอร์ที่ทีม SJR วางแผนหรือกำลังทำอยู่ ยังไม่มีกำหนดวันปล่อยใช้งานที่แน่นอน กดที่หัวข้อเพื่อดูรายละเอียด</p>
+    <div id="road" aria-live="polite"></div>
+  </section>
 
   <section aria-labelledby="formTitle">
     <div class="card">
@@ -140,6 +148,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
     th: {
       back: '← หน้าดาวน์โหลด', h1: 'แจ้งปัญหา / ขอฟีเจอร์',
       lead: 'บอกเราได้เลยว่าโปรแกรมมีปัญหาตรงไหน หรืออยากให้เพิ่มอะไร ไม่ต้องมีบัญชี GitHub และดูความคืบหน้าได้ที่หน้านี้',
+      roadH: 'สิ่งที่อยู่ในแผนของเรา', roadSub: 'ฟีเจอร์ที่ทีม SJR วางแผนหรือกำลังทำอยู่ ยังไม่มีกำหนดวันปล่อยใช้งานที่แน่นอน กดที่หัวข้อเพื่อดูรายละเอียด', roadNone: 'ตอนนี้ยังไม่มีรายการในแผน',
       formH: 'ส่งเรื่องใหม่',
       warn: 'ชื่อเรื่องจะแสดงต่อสาธารณะ กรุณาอย่าใส่ชื่อลูกค้า เลขประจำตัวผู้เสียภาษี หรือจำนวนเงินในชื่อเรื่อง ส่วนรายละเอียดและอีเมลเก็บเป็นความลับ ทีมงานเท่านั้นที่เห็น',
       kBug: 'ปัญหา / บั๊ก', kFeature: 'ขอฟีเจอร์ใหม่', kQuestion: 'คำถาม',
@@ -163,6 +172,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
     en: {
       back: '← Download page', h1: 'Report a problem / Request a feature',
       lead: 'Tell us what is wrong or what you would like added. No GitHub account needed, and you can follow progress on this page.',
+      roadH: 'What is on our roadmap', roadSub: 'Features the SJR team has planned or is building. There is no fixed release date yet. Click a title for details.', roadNone: 'Nothing on the roadmap right now.',
       formH: 'Send a new request',
       warn: 'The title is shown publicly. Please do not put client names, tax ID numbers or amounts in the title. The details and your email stay private and only the team can see them.',
       kBug: 'Problem / bug', kFeature: 'Feature request', kQuestion: 'Question',
@@ -214,6 +224,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
 
   // ---------- list ----------
   function renderList() {
+    renderRoad();
     var box = $('list');
     box.textContent = '';
     if (loadErr) { box.appendChild(div('status', t('loadFail'))); return; }
@@ -222,6 +233,16 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
     var shown = tickets.filter(function (x) { return (!k || x.kind === k) && (!s || x.status === s) && (!onlyMine || mine.indexOf(x.number) >= 0); });
     if (!shown.length) { box.appendChild(div('empty', t('none'))); return; }
     shown.forEach(function (x) { box.appendChild(renderItem(x, mine.indexOf(x.number) >= 0)); });
+  }
+  function renderRoad() {
+    var box = $('road'); box.textContent = ''; box.className = 'road';
+    if (loadErr) { box.appendChild(div('status', t('loadFail'))); return; }
+    if (!tickets) { box.appendChild(div('status', t('loading'))); return; }
+    var order = { building: 0, testing: 1, planned: 2 }, mine = mineList();
+    var rows = tickets.filter(function (x) { return x.state !== 'closed' && x.kind === 'feature' && x.status in order; })
+      .sort(function (a, b) { return order[a.status] - order[b.status] || b.number - a.number; });
+    if (!rows.length) { box.appendChild(div('empty', t('roadNone'))); return; }
+    rows.forEach(function (x) { var it = renderItem(x, mine.indexOf(x.number) >= 0); it.classList.add('s-' + x.status); it.id = 'road-' + x.number; box.appendChild(it); });
   }
   function div(cls, text) { var d = document.createElement('div'); d.className = cls; if (text !== undefined) d.textContent = text; return d; }
   function span(cls, text) { var d = document.createElement('span'); d.className = cls; d.textContent = text; return d; }
