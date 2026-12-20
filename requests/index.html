@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แจ้งปัญหา / ขอฟีเจอร์ | SJR Accounting</title>
+<meta name="description" content="แจ้งปัญหาหรือขอฟีเจอร์ใหม่สำหรับโปรแกรม SJR Accounting และติดตามความคืบหน้าได้ที่นี่ ไม่ต้องมีบัญชี GitHub">
+<meta property="og:title" content="แจ้งปัญหา / ขอฟีเจอร์ | SJR Accounting">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://trial.sjrprofessional.com/requests/">
+<meta property="og:image" content="https://trial.sjrprofessional.com/og.png">
+<style>
+:root{--navy:#12306b;--blue:#2f6fbd;--green:#1f9d55;--bg:#f6f9fd;--card:#fff;--ink:#1c2740;--mute:#5a6785;--line:#dfe7f3;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Leelawadee UI","Noto Sans Thai","Sarabun",Tahoma,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:18px}
+a{color:var(--blue)}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{font-weight:700;color:var(--navy);font-size:20px;text-decoration:none}
+.brand b{color:var(--green)}
+.tools{display:flex;align-items:center;gap:14px;font-size:16px}
+.tools a{text-decoration:none;color:var(--mute)}
+.lang button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;color:var(--mute);padding:3px 12px;cursor:pointer}
+.lang button:first-child{border-radius:8px 0 0 8px}
+.lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.lang button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+h1{font-size:38px;line-height:1.25;color:var(--navy);margin:34px 0 6px}
+h2{font-size:28px;color:var(--navy);margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 22px}
+section{padding:20px 0 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.warn{background:#fff8e6;border:1px solid #f1d98c;border-radius:12px;padding:12px 16px;color:#5b4300;font-size:16px;margin:0 0 18px}
+label.f{display:block;font-weight:700;color:var(--navy);margin:14px 0 4px;font-size:17px}
+.hint{font-weight:400;color:var(--mute);font-size:15px}
+input[type=text],input[type=email],textarea{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #c5d2e6;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible,select:focus-visible{outline:3px solid #b9d3f5;outline-offset:1px}
+.bad{border-color:var(--red)!important}
+.err{color:var(--red);font-size:15px;margin:4px 0 0;min-height:1px}
+.kinds{display:flex;flex-wrap:wrap;gap:10px}
+.kinds label{border:1px solid #c5d2e6;border-radius:999px;padding:6px 16px;cursor:pointer;background:#fff;font-size:17px}
+.kinds input{margin-right:6px}
+.kinds label:has(input:checked){background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn{display:inline-block;background:var(--green);color:#fff;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:19px;padding:12px 28px;border-radius:12px;box-shadow:0 6px 16px rgba(31,157,85,.25)}
+.btn:hover{background:#188548}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none;font-size:16px;padding:8px 16px}
+.hp{position:absolute;left:-5000px;height:0;overflow:hidden}
+.ok{background:#eaf7ef;border:1px solid #b8e0c7;border-radius:12px;padding:16px 18px;color:#14532d}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+select{font:inherit;font-size:16px;padding:7px 10px;border:1px solid #c5d2e6;border-radius:10px;background:#fff}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.item.mine{border-color:#9fc3ee;box-shadow:0 0 0 2px #e3effc}
+.item>button.head{all:unset;display:flex;gap:12px;align-items:flex-start;padding:14px 18px;cursor:pointer;width:100%;box-sizing:border-box}
+.item>button.head:focus-visible{outline:3px solid #b9d3f5;outline-offset:-3px;border-radius:14px}
+.num{color:var(--mute);min-width:46px;font-variant-numeric:tabular-nums}
+.ttl{flex:1;font-weight:700;color:var(--navy)}
+.meta{color:var(--mute);font-size:14.5px;font-weight:400;display:block;margin-top:2px}
+.chip{font-size:14px;font-weight:700;border-radius:999px;padding:2px 12px;white-space:nowrap;background:#eef2f8;color:#34476b}
+.chip.building,.chip.testing{background:#fff3d6;color:#7a5a00}
+.chip.released{background:#e1f5e8;color:#14532d}
+.chip.planned{background:#e4efff;color:#1d4e8f}
+.chip.wontfix,.chip.duplicate{background:#f0f0f0;color:#666}
+.kind{font-size:13.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 7px;white-space:nowrap}
+.mineTag{font-size:13.5px;color:#1d4e8f;font-weight:700}
+.body{padding:0 18px 14px 76px;color:var(--ink);font-size:16.5px}
+.cm{border-left:3px solid var(--green);padding:2px 0 2px 12px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm small{display:block;color:var(--mute)}
+.empty,.status{color:var(--mute);padding:10px 2px}
+footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var(--mute);font-size:15px;text-align:center;margin-top:20px}
+@media(max-width:640px){h1{font-size:30px}.body{padding-left:18px}.tools a{display:none}body{font-size:17px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">SJR <b>Accounting</b></a>
+  <div class="tools">
+    <a href="/" data-t="back">← หน้าดาวน์โหลด</a>
+    <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="th" aria-pressed="true">ไทย</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <h1 data-t="h1">แจ้งปัญหา / ขอฟีเจอร์</h1>
+  <p class="sub" data-t="lead">บอกเราได้เลยว่าโปรแกรมมีปัญหาตรงไหน หรืออยากให้เพิ่มอะไร ไม่ต้องมีบัญชี GitHub และดูความคืบหน้าได้ที่หน้านี้</p>
+
+  <section aria-labelledby="formTitle">
+    <div class="card">
+      <h2 id="formTitle" data-t="formH">ส่งเรื่องใหม่</h2>
+      <p class="warn" data-t="warn">ชื่อเรื่องจะแสดงต่อสาธารณะ กรุณาอย่าใส่ชื่อลูกค้า เลขประจำตัวผู้เสียภาษี หรือจำนวนเงินในชื่อเรื่อง ส่วนรายละเอียดและอีเมลเก็บเป็นความลับ ทีมงานเท่านั้นที่เห็น</p>
+      <form id="f" novalidate>
+        <div class="kinds" role="radiogroup" aria-label="Type" id="kinds">
+          <label><input type="radio" name="kind" value="bug" checked><span data-t="kBug">ปัญหา / บั๊ก</span></label>
+          <label><input type="radio" name="kind" value="feature"><span data-t="kFeature">ขอฟีเจอร์ใหม่</span></label>
+          <label><input type="radio" name="kind" value="question"><span data-t="kQuestion">คำถาม</span></label>
+        </div>
+        <label class="f" for="title"><span data-t="lTitle">ชื่อเรื่อง</span> <span class="hint" data-t="hTitle">(แสดงต่อสาธารณะ สั้นๆ)</span></label>
+        <input type="text" id="title" maxlength="100" autocomplete="off">
+        <div class="err" id="eTitle" role="alert"></div>
+        <label class="f" for="details"><span data-t="lDetails">รายละเอียด</span> <span class="hint" data-t="hDetails">(เก็บเป็นความลับ)</span></label>
+        <textarea id="details" maxlength="4000"></textarea>
+        <div class="err" id="eDetails" role="alert"></div>
+        <label class="f" for="email"><span data-t="lEmail">อีเมล</span> <span class="hint" data-t="hEmail">(ไม่บังคับ ใช้เพื่อตอบกลับเท่านั้น ไม่แสดงต่อสาธารณะ)</span></label>
+        <input type="email" id="email" maxlength="200" autocomplete="email">
+        <div class="err" id="eEmail" role="alert"></div>
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+        <p style="margin:18px 0 0"><button class="btn" type="submit" id="send" data-t="send">ส่ง</button></p>
+        <div class="err" id="eForm" role="alert"></div>
+      </form>
+      <div class="ok" id="done" hidden></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="listTitle">
+    <h2 id="listTitle" data-t="listH">ความคืบหน้าของทุกเรื่อง</h2>
+    <p class="sub" data-t="listSub">แสดงเฉพาะชื่อเรื่อง ประเภท สถานะ และข้อความจากทีม SJR</p>
+    <div class="row">
+      <select id="fKind" aria-label="Type"><option value="" data-t="all">ทุกประเภท</option><option value="bug" data-t="kBug">ปัญหา / บั๊ก</option><option value="feature" data-t="kFeature">ขอฟีเจอร์ใหม่</option><option value="question" data-t="kQuestion">คำถาม</option></select>
+      <select id="fStatus" aria-label="Status"><option value="" data-t="allS">ทุกสถานะ</option><option value="new" data-t="s_new">รับเรื่องแล้ว</option><option value="planned" data-t="s_planned">วางแผนแล้ว</option><option value="building" data-t="s_building">กำลังดำเนินการ</option><option value="testing" data-t="s_testing">กำลังทดสอบ</option><option value="released" data-t="s_released">ปล่อยใช้งานแล้ว</option><option value="wontfix" data-t="s_wontfix">ไม่ดำเนินการ</option><option value="duplicate" data-t="s_duplicate">ซ้ำกับเรื่องอื่น</option></select>
+      <label style="font-size:16px"><input type="checkbox" id="fMine"> <span data-t="onlyMine">เฉพาะเรื่องของฉัน</span></label>
+      <button class="btn alt" type="button" id="refresh" data-t="refresh">รีเฟรช</button>
+    </div>
+    <div id="list" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  © SJR Accounting ·
+  <a href="/" data-t="fDownload">ดาวน์โหลดรุ่นทดลอง</a> ·
+  <a href="https://github.com/tumngobTH/sjr-tracker" data-t="fGithub">ดูบน GitHub</a>
+</div></footer>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://sjr-tracker-relay.kim-ratanasak.workers.dev';
+  var T = {
+    th: {
+      back: '← หน้าดาวน์โหลด', h1: 'แจ้งปัญหา / ขอฟีเจอร์',
+      lead: 'บอกเราได้เลยว่าโปรแกรมมีปัญหาตรงไหน หรืออยากให้เพิ่มอะไร ไม่ต้องมีบัญชี GitHub และดูความคืบหน้าได้ที่หน้านี้',
+      formH: 'ส่งเรื่องใหม่',
+      warn: 'ชื่อเรื่องจะแสดงต่อสาธารณะ กรุณาอย่าใส่ชื่อลูกค้า เลขประจำตัวผู้เสียภาษี หรือจำนวนเงินในชื่อเรื่อง ส่วนรายละเอียดและอีเมลเก็บเป็นความลับ ทีมงานเท่านั้นที่เห็น',
+      kBug: 'ปัญหา / บั๊ก', kFeature: 'ขอฟีเจอร์ใหม่', kQuestion: 'คำถาม',
+      lTitle: 'ชื่อเรื่อง', hTitle: '(แสดงต่อสาธารณะ สั้นๆ)', lDetails: 'รายละเอียด', hDetails: '(เก็บเป็นความลับ)',
+      lEmail: 'อีเมล', hEmail: '(ไม่บังคับ ใช้เพื่อตอบกลับเท่านั้น ไม่แสดงต่อสาธารณะ)', send: 'ส่ง', sending: 'กำลังส่ง...',
+      listH: 'ความคืบหน้าของทุกเรื่อง', listSub: 'แสดงเฉพาะชื่อเรื่อง ประเภท สถานะ และข้อความจากทีม SJR',
+      all: 'ทุกประเภท', allS: 'ทุกสถานะ', onlyMine: 'เฉพาะเรื่องของฉัน', refresh: 'รีเฟรช',
+      s_new: 'รับเรื่องแล้ว', s_planned: 'วางแผนแล้ว', s_building: 'กำลังดำเนินการ', s_testing: 'กำลังทดสอบ',
+      s_released: 'ปล่อยใช้งานแล้ว', s_wontfix: 'ไม่ดำเนินการ', s_duplicate: 'ซ้ำกับเรื่องอื่น',
+      fDownload: 'ดาวน์โหลดรุ่นทดลอง', fGithub: 'ดูบน GitHub',
+      eTitleEmpty: 'กรุณาเขียนชื่อเรื่องสั้นๆ', eTitleId: 'ชื่อเรื่องแสดงต่อสาธารณะ กรุณาลบเลขประจำตัวผู้เสียภาษีออก',
+      eDetails: 'กรุณาเขียนว่าเกิดอะไรขึ้นหรือต้องการอะไร', eEmail: 'กรุณากรอกอีเมลให้ถูกต้อง หรือเว้นว่างไว้',
+      eRate: 'ส่งเรื่องจากเครื่องนี้บ่อยเกินไป กรุณาลองใหม่ภายหลัง', eLarge: 'เรื่องที่ส่งใหญ่เกินไป กรุณาย่อรายละเอียดให้สั้นลง',
+      eUp: 'ตอนนี้บันทึกเรื่องไม่ได้ และยังไม่มีการสร้างเรื่องใดๆ กรุณาส่งใหม่อีกครั้งในอีกสักครู่',
+      eNet: 'เชื่อมต่อไม่ได้ กรุณาตรวจอินเทอร์เน็ตแล้วลองใหม่', eOther: 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง',
+      received: 'ได้รับเรื่องหมายเลข #{n} แล้ว', saved: 'เรื่องนี้จะแสดงในรายการด้านล่างภายในไม่กี่นาที และมีป้าย "ของฉัน" บนเบราว์เซอร์นี้', another: 'ส่งเรื่องใหม่',
+      loading: 'กำลังโหลด...', loadFail: 'โหลดรายการไม่ได้ในตอนนี้ กรุณากดรีเฟรชอีกครั้ง', none: 'ยังไม่มีเรื่องที่ตรงกับตัวกรอง',
+      mine: 'ของฉัน', updated: 'อัปเดต', sent: 'แจ้งเมื่อ', team: 'ทีม SJR', noComments: 'ยังไม่มีข้อความจากทีม', closed: 'ปิดแล้ว',
+      open: 'เปิดหน้าเรื่องนี้บน GitHub'
+    },
+    en: {
+      back: '← Download page', h1: 'Report a problem / Request a feature',
+      lead: 'Tell us what is wrong or what you would like added. No GitHub account needed, and you can follow progress on this page.',
+      formH: 'Send a new request',
+      warn: 'The title is shown publicly. Please do not put client names, tax ID numbers or amounts in the title. The details and your email stay private and only the team can see them.',
+      kBug: 'Problem / bug', kFeature: 'Feature request', kQuestion: 'Question',
+      lTitle: 'Title', hTitle: '(public, keep it short)', lDetails: 'Details', hDetails: '(private)',
+      lEmail: 'Email', hEmail: '(optional, only used to reply, never shown publicly)', send: 'Send', sending: 'Sending...',
+      listH: 'Progress of all requests', listSub: 'Shows only the title, type, status and messages from the SJR team',
+      all: 'All types', allS: 'All statuses', onlyMine: 'Only my requests', refresh: 'Refresh',
+      s_new: 'Received', s_planned: 'Planned', s_building: 'Being worked on', s_testing: 'Being tested',
+      s_released: 'Released', s_wontfix: 'Will not be done', s_duplicate: 'Same as another request',
+      fDownload: 'Download the trial', fGithub: 'View on GitHub',
+      eTitleEmpty: 'Please write a short title', eTitleId: 'The title is public. Please remove the tax ID number from it',
+      eDetails: 'Please write what happened or what you need', eEmail: 'Please enter a valid email, or leave it empty',
+      eRate: 'Too many requests were sent from here. Please try again later.', eLarge: 'The request is too large. Please shorten the details.',
+      eUp: 'The request could not be saved right now and nothing was created. Please send it again in a few minutes.',
+      eNet: 'Could not connect. Please check your internet and try again.', eOther: 'Could not send. Please try again.',
+      received: 'Request #{n} received', saved: 'It will show in the list below within a few minutes, marked "Mine" on this browser.', another: 'Send another',
+      loading: 'Loading...', loadFail: 'Could not load the list right now. Please press Refresh again.', none: 'No requests match the filters yet.',
+      mine: 'Mine', updated: 'Updated', sent: 'Sent', team: 'SJR team', noComments: 'No messages from the team yet', closed: 'closed',
+      open: 'Open this request on GitHub'
+    }
+  };
+  var STATUSES = ['new', 'planned', 'building', 'testing', 'released', 'wontfix', 'duplicate'];
+  var KINDS = ['bug', 'feature', 'question'];
+  var lang = (localStorage.getItem('sjr_req_lang') === 'en') ? 'en' : 'th';
+  var tickets = null, loadErr = false, lastDone = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var t = function (k) { return T[lang][k] || k; };
+
+  function mineList() { try { var a = JSON.parse(localStorage.getItem('sjr_req_mine') || '[]'); return Array.isArray(a) ? a.filter(Number.isInteger) : []; } catch (e) { return []; } }
+  function addMine(n) { var a = mineList(); if (a.indexOf(n) < 0) a.push(n); localStorage.setItem('sjr_req_mine', JSON.stringify(a.slice(-200))); }
+  function clientId() {
+    var id = localStorage.getItem('sjr_req_client');
+    if (!/^[A-Za-z0-9-]{8,64}$/.test(id || '')) {
+      id = (crypto.randomUUID ? crypto.randomUUID() : 'w-' + Math.random().toString(36).slice(2) + Date.now().toString(36));
+      localStorage.setItem('sjr_req_client', id);
+    }
+    return id;
+  }
+  function fmt(iso) { try { return new Date(iso).toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(function (el) { var v = T[lang][el.getAttribute('data-t')]; if (v) el.textContent = v; });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    document.title = (lang === 'th' ? 'แจ้งปัญหา / ขอฟีเจอร์' : 'Report a problem / Request a feature') + ' | SJR Accounting';
+    renderList();
+    if (lastDone !== null && !$('done').hidden) showDone(lastDone, true);
+  }
+
+  // ---------- list ----------
+  function renderList() {
+    var box = $('list');
+    box.textContent = '';
+    if (loadErr) { box.appendChild(div('status', t('loadFail'))); return; }
+    if (!tickets) { box.appendChild(div('status', t('loading'))); return; }
+    var k = $('fKind').value, s = $('fStatus').value, onlyMine = $('fMine').checked, mine = mineList();
+    var shown = tickets.filter(function (x) { return (!k || x.kind === k) && (!s || x.status === s) && (!onlyMine || mine.indexOf(x.number) >= 0); });
+    if (!shown.length) { box.appendChild(div('empty', t('none'))); return; }
+    shown.forEach(function (x) { box.appendChild(renderItem(x, mine.indexOf(x.number) >= 0)); });
+  }
+  function div(cls, text) { var d = document.createElement('div'); d.className = cls; if (text !== undefined) d.textContent = text; return d; }
+  function span(cls, text) { var d = document.createElement('span'); d.className = cls; d.textContent = text; return d; }
+  function renderItem(x, isMine) {
+    var item = div('item' + (isMine ? ' mine' : ''));
+    item.id = 'ticket-' + x.number;
+    var head = document.createElement('button');
+    head.type = 'button'; head.className = 'head'; head.setAttribute('aria-expanded', 'false');
+    head.appendChild(span('num', '#' + x.number));
+    var ttl = span('ttl', x.title);
+    var meta = span('meta', t('updated') + ' ' + fmt(x.updatedAt) + (x.state === 'closed' ? ' · ' + t('closed') : ''));
+    ttl.appendChild(meta);
+    head.appendChild(ttl);
+    if (isMine) head.appendChild(span('mineTag', t('mine')));
+    head.appendChild(span('kind', t('k' + x.kind.charAt(0).toUpperCase() + x.kind.slice(1))));
+    head.appendChild(span('chip ' + x.status, t('s_' + x.status)));
+    var body = div('body'); body.hidden = true;
+    var loaded = false;
+    head.addEventListener('click', function () {
+      var open = body.hidden;
+      body.hidden = !open; head.setAttribute('aria-expanded', String(open));
+      if (open && !loaded) { loaded = true; loadComments(x, body); }
+    });
+    item.appendChild(head); item.appendChild(body);
+    return item;
+  }
+  function loadComments(x, body) {
+    body.textContent = t('loading');
+    fetch(API + '/v1/tickets?ids=' + x.number).then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }).then(function (j) {
+      body.textContent = '';
+      var tk = (j.tickets || [])[0];
+      var cs = tk ? tk.comments : [];
+      if (!cs.length) body.appendChild(div('empty', t('noComments')));
+      cs.forEach(function (c) { var d = div('cm'); var sm = document.createElement('small'); sm.textContent = t('team') + ' · ' + fmt(c.createdAt); d.appendChild(sm); d.appendChild(document.createTextNode(c.body)); body.appendChild(d); });
+      var a = document.createElement('a'); a.href = x.url; a.textContent = t('open'); a.rel = 'noopener'; a.style.fontSize = '15px';
+      body.appendChild(a);
+    }).catch(function () { loaded = false; body.textContent = t('loadFail'); });
+  }
+  function loadList() {
+    loadErr = false; renderList();
+    fetch(API + '/v1/public').then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }).then(function (j) {
+      tickets = (j.tickets || []).filter(function (x) { return KINDS.indexOf(x.kind) >= 0 && STATUSES.indexOf(x.status) >= 0; });
+      renderList();
+      if (location.hash.indexOf('#ticket-') === 0) { var el = $(location.hash.slice(1)); if (el) { el.scrollIntoView(); var h = el.querySelector('button.head'); if (h) h.click(); } }
+    }).catch(function () { loadErr = true; renderList(); });
+  }
+
+  // ---------- form ----------
+  function setErr(id, msg) { $(id).textContent = msg || ''; var inp = { eTitle: 'title', eDetails: 'details', eEmail: 'email' }[id]; if (inp) $(inp).classList.toggle('bad', !!msg); }
+  $('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var kind = document.querySelector('input[name=kind]:checked').value;
+    var title = $('title').value.replace(/\s+/g, ' ').trim(), details = $('details').value.trim(), email = $('email').value.trim();
+    var bad = false;
+    setErr('eForm', ''); setErr('eTitle', ''); setErr('eDetails', ''); setErr('eEmail', '');
+    if (!title) { setErr('eTitle', t('eTitleEmpty')); bad = true; }
+    else if (/\d{13}|\d-\d{4}-\d{5}-\d{2}-\d/.test(title)) { setErr('eTitle', t('eTitleId')); bad = true; }
+    if (!details) { setErr('eDetails', t('eDetails')); bad = true; }
+    if (email && !/^[^\s@<>()[\]",;:\\]+@[^\s@<>()[\]",;:\\]+\.[^\s@<>()[\]",;:\\]+$/.test(email)) { setErr('eEmail', t('eEmail')); bad = true; }
+    if (bad) return;
+    if ($('website').value) { showDone(0); return; } // hidden field filled in: a robot, pretend it worked
+    var btn = $('send'); btn.disabled = true; btn.textContent = t('sending');
+    fetch(API + '/v1/report', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kind: kind, title: title, details: details, email: email || null, app: { edition: 'web', version: 'site', os: 'browser' }, clientId: clientId() })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (res) {
+        btn.disabled = false; btn.textContent = t('send');
+        if (res.ok && res.j.ticket) { addMine(res.j.ticket); showDone(res.j.ticket); loadList(); return; }
+        var c = res.j.code;
+        setErr('eForm', c === 'RATE_LIMIT' ? t('eRate') : c === 'TOO_LARGE' ? t('eLarge') : c === 'UPSTREAM' ? t('eUp') : c === 'INVALID' ? (res.j.message || t('eOther')) : t('eOther'));
+      }).catch(function () { btn.disabled = false; btn.textContent = t('send'); setErr('eForm', t('eNet')); });
+  });
+  function showDone(n, again) {
+    lastDone = n;
+    var d = $('done'); d.textContent = '';
+    var p = document.createElement('strong'); p.textContent = n ? t('received').replace('{n}', n) : t('received').replace('{n}', '');
+    d.appendChild(p); d.appendChild(document.createElement('br')); d.appendChild(document.createTextNode(t('saved')));
+    d.appendChild(document.createElement('br'));
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn alt'; b.style.marginTop = '10px'; b.textContent = t('another');
+    b.addEventListener('click', function () { d.hidden = true; lastDone = null; $('f').hidden = false; $('title').focus(); });
+    d.appendChild(b);
+    if (!again) $('f').reset();
+    $('f').hidden = true; d.hidden = false;
+  }
+
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { lang = b.getAttribute('data-lang'); localStorage.setItem('sjr_req_lang', lang); applyLang(); }); });
+  ['fKind', 'fStatus', 'fMine'].forEach(function (id) { $(id).addEventListener('change', renderList); });
+  $('refresh').addEventListener('click', loadList);
+  applyLang(); loadList();
+})();
+</script>
+</body>
+</html>
