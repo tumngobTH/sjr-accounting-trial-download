@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>แจ้งปัญหา / ขอฟีเจอร์ | SJR Accounting</title>
-<meta name="description" content="แจ้งปัญหาหรือขอฟีเจอร์ใหม่สำหรับโปรแกรม SJR Accounting และติดตามความคืบหน้าได้ที่นี่ ไม่ต้องมีบัญชี GitHub">
+<meta name="description" content="แจ้งปัญหาหรือขอฟีเจอร์ใหม่สำหรับโปรแกรม SJR Accounting และติดตามความคืบหน้าได้ที่นี่ ไม่ต้องสมัครหรือล็อกอิน">
 <meta property="og:title" content="แจ้งปัญหา / ขอฟีเจอร์ | SJR Accounting">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://trial.sjrprofessional.com/requests/">
@@ -112,7 +112,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
     <div class="hero">
       <div>
         <h1 data-t="h1">แจ้งปัญหา / ขอฟีเจอร์</h1>
-        <p class="sub" data-t="lead">บอกเราได้เลยว่าโปรแกรมมีปัญหาตรงไหน หรืออยากให้เพิ่มอะไร ไม่ต้องมีบัญชี GitHub และดูความคืบหน้าได้ที่หน้านี้</p>
+        <p class="sub" data-t="lead">บอกเราได้เลยว่าโปรแกรมมีปัญหาตรงไหน หรืออยากให้เพิ่มอะไร ไม่ต้องสมัครหรือล็อกอิน และดูความคืบหน้าได้ที่หน้านี้</p>
       </div>
       <p style="margin:0 0 22px"><button class="btn" type="button" id="openForm" data-t="newBtn">+ แจ้งเรื่องใหม่</button></p>
     </div>
@@ -160,8 +160,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
 
 <footer><div class="wrap">
   © SJR Accounting ·
-  <a href="/" data-t="fDownload">ดาวน์โหลดรุ่นทดลอง</a> ·
-  <a href="https://github.com/tumngobTH/sjr-tracker" data-t="fGithub">ดูบน GitHub</a>
+  <a href="/" data-t="fDownload">ดาวน์โหลดรุ่นทดลอง</a>
 </div></footer>
 
 <script>
@@ -171,7 +170,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
   var T = {
     th: {
       back: '← หน้าดาวน์โหลด', h1: 'แจ้งปัญหา / ขอฟีเจอร์',
-      lead: 'บอกเราได้เลยว่าโปรแกรมมีปัญหาตรงไหน หรืออยากให้เพิ่มอะไร ไม่ต้องมีบัญชี GitHub และดูความคืบหน้าได้ที่หน้านี้',
+      lead: 'บอกเราได้เลยว่าโปรแกรมมีปัญหาตรงไหน หรืออยากให้เพิ่มอะไร ไม่ต้องสมัครหรือล็อกอิน และดูความคืบหน้าได้ที่หน้านี้',
       newBtn: '+ แจ้งเรื่องใหม่', boardH: 'ความคืบหน้าของทุกเรื่อง', boardSub: 'แสดงเฉพาะชื่อเรื่อง ประเภท และข้อความจากทีม SJR ยังไม่มีกำหนดวันปล่อยใช้งานที่แน่นอน กดที่การ์ดเพื่อดูรายละเอียด',
       c0: 'รอตรวจสอบ', c1: 'อยู่ในแผน', c2: 'กำลังทำ', c3: 'ทำเสร็จแล้ว', c4: 'ปล่อยใช้งานแล้ว', colEmpty: 'ยังไม่มีรายการ', showAll: 'แสดงทั้งหมด', showLess: 'แสดงน้อยลง', closedH: 'ไม่ดำเนินการ / ซ้ำกับเรื่องอื่น',
       formH: 'ส่งเรื่องใหม่',
@@ -183,7 +182,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
       all: 'ทุกประเภท', allS: 'ทุกสถานะ', onlyMine: 'เฉพาะเรื่องของฉัน', refresh: 'รีเฟรช',
       s_new: 'รับเรื่องแล้ว', s_planned: 'วางแผนแล้ว', s_building: 'กำลังดำเนินการ', s_testing: 'กำลังทดสอบ',
       s_released: 'ปล่อยใช้งานแล้ว', s_wontfix: 'ไม่ดำเนินการ', s_duplicate: 'ซ้ำกับเรื่องอื่น',
-      fDownload: 'ดาวน์โหลดรุ่นทดลอง', fGithub: 'ดูบน GitHub',
+      fDownload: 'ดาวน์โหลดรุ่นทดลอง',
       eTitleEmpty: 'กรุณาเขียนชื่อเรื่องสั้นๆ', eTitleId: 'ชื่อเรื่องแสดงต่อสาธารณะ กรุณาลบเลขประจำตัวผู้เสียภาษีออก',
       eDetails: 'กรุณาเขียนว่าเกิดอะไรขึ้นหรือต้องการอะไร', eEmail: 'กรุณากรอกอีเมลให้ถูกต้อง หรือเว้นว่างไว้',
       eRate: 'ส่งเรื่องจากเครื่องนี้บ่อยเกินไป กรุณาลองใหม่ภายหลัง', eLarge: 'เรื่องที่ส่งใหญ่เกินไป กรุณาย่อรายละเอียดให้สั้นลง',
@@ -191,12 +190,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
       eNet: 'เชื่อมต่อไม่ได้ กรุณาตรวจอินเทอร์เน็ตแล้วลองใหม่', eOther: 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง',
       received: 'ได้รับเรื่องหมายเลข #{n} แล้ว', saved: 'เรื่องนี้จะแสดงในช่อง "รอตรวจสอบ" ของบอร์ดภายในไม่กี่นาที และมีป้าย "ของฉัน" บนเบราว์เซอร์นี้', another: 'ส่งเรื่องใหม่',
       loading: 'กำลังโหลด...', loadFail: 'โหลดรายการไม่ได้ในตอนนี้ กรุณากดรีเฟรชอีกครั้ง', none: 'ยังไม่มีเรื่องที่ตรงกับตัวกรอง', close: 'ปิด',
-      mine: 'ของฉัน', updated: 'อัปเดต', sent: 'แจ้งเมื่อ', team: 'ทีม SJR', noComments: 'ยังไม่มีข้อความจากทีม', closed: 'ปิดแล้ว',
-      open: 'เปิดหน้าเรื่องนี้บน GitHub'
+      mine: 'ของฉัน', updated: 'อัปเดต', sent: 'แจ้งเมื่อ', statusL: 'สถานะ', team: 'ทีม SJR', noComments: 'ยังไม่มีข้อความจากทีม', closed: 'ปิดแล้ว'
     },
     en: {
       back: '← Download page', h1: 'Report a problem / Request a feature',
-      lead: 'Tell us what is wrong or what you would like added. No GitHub account needed, and you can follow progress on this page.',
+      lead: 'Tell us what is wrong or what you would like added. No sign-up or login needed, and you can follow progress on this page.',
       newBtn: '+ New request', boardH: 'Progress of all requests', boardSub: 'Shows only the title, type and messages from the SJR team. There is no fixed release date. Click a card for details.',
       c0: 'Review', c1: 'In pipeline', c2: 'In progress', c3: 'Complete', c4: 'Released', colEmpty: 'Nothing here yet', showAll: 'Show all', showLess: 'Show less', closedH: 'Will not be done / duplicates',
       formH: 'Send a new request',
@@ -208,7 +206,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
       all: 'All types', allS: 'All statuses', onlyMine: 'Only my requests', refresh: 'Refresh',
       s_new: 'Received', s_planned: 'Planned', s_building: 'Being worked on', s_testing: 'Being tested',
       s_released: 'Released', s_wontfix: 'Will not be done', s_duplicate: 'Same as another request',
-      fDownload: 'Download the trial', fGithub: 'View on GitHub',
+      fDownload: 'Download the trial',
       eTitleEmpty: 'Please write a short title', eTitleId: 'The title is public. Please remove the tax ID number from it',
       eDetails: 'Please write what happened or what you need', eEmail: 'Please enter a valid email, or leave it empty',
       eRate: 'Too many requests were sent from here. Please try again later.', eLarge: 'The request is too large. Please shorten the details.',
@@ -216,8 +214,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
       eNet: 'Could not connect. Please check your internet and try again.', eOther: 'Could not send. Please try again.',
       received: 'Request #{n} received', saved: 'It will show in the "Review" column of the board within a few minutes, marked "Mine" on this browser.', another: 'Send another',
       loading: 'Loading...', loadFail: 'Could not load the list right now. Please press Refresh again.', none: 'No requests match the filters yet.', close: 'Close',
-      mine: 'Mine', updated: 'Updated', sent: 'Sent', team: 'SJR team', noComments: 'No messages from the team yet', closed: 'closed',
-      open: 'Open this request on GitHub'
+      mine: 'Mine', updated: 'Updated', sent: 'Sent', statusL: 'Status', team: 'SJR team', noComments: 'No messages from the team yet', closed: 'closed'
     }
   };
   var STATUSES = ['new', 'planned', 'building', 'testing', 'released', 'wontfix', 'duplicate'];
@@ -303,22 +300,21 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
     head.addEventListener('click', function () {
       var open = body.hidden;
       body.hidden = !open; head.setAttribute('aria-expanded', String(open));
-      if (open && !loaded) { loaded = true; loadComments(x, body); }
+      if (open && !loaded) { loaded = true; loadComments(x, body, function () { loaded = false; }); }
     });
     item.appendChild(head); item.appendChild(body);
     return item;
   }
-  function loadComments(x, body) {
+  function loadComments(x, body, onFail) {
     body.textContent = t('loading');
     fetch(API + '/v1/tickets?ids=' + x.number).then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }).then(function (j) {
       body.textContent = '';
+      body.appendChild(div('meta', t('sent') + ' ' + fmt(x.createdAt) + ' · ' + t('statusL') + ': ' + t('s_' + x.status) + (x.state === 'closed' ? ' · ' + t('closed') : '')));
       var tk = (j.tickets || [])[0];
       var cs = tk ? tk.comments : [];
       if (!cs.length) body.appendChild(div('empty', t('noComments')));
       cs.forEach(function (c) { var d = div('cm'); var sm = document.createElement('small'); sm.textContent = t('team') + ' · ' + fmt(c.createdAt); d.appendChild(sm); d.appendChild(document.createTextNode(c.body)); body.appendChild(d); });
-      var a = document.createElement('a'); a.href = x.url; a.textContent = t('open'); a.rel = 'noopener'; a.style.fontSize = '15px';
-      body.appendChild(a);
-    }).catch(function () { loaded = false; body.textContent = t('loadFail'); });
+    }).catch(function () { body.textContent = t('loadFail'); if (onFail) onFail(); });
   }
   function loadList() {
     loadErr = false; renderList();
