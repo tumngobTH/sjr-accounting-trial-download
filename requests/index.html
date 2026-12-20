@@ -88,8 +88,13 @@ dialog .card{border:0;border-radius:0;position:relative}
 .card2>button.head:focus-visible{outline:3px solid #b9d3f5;outline-offset:-3px;border-radius:12px}
 .card2 .top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px;font-size:13.5px;color:var(--mute)}
 .card2 .ttl2{font-weight:700;color:var(--navy);font-size:16.5px;line-height:1.4;overflow-wrap:anywhere}
-.card2 .body{padding:0 13px 12px;font-size:15.5px}
 .more{display:block;width:100%;text-align:center}
+#dlgT{width:min(680px,calc(100vw - 24px))}
+#dlgT .card{padding:26px 26px 22px;max-height:calc(100vh - 24px);overflow-y:auto}
+#dlgT h2{font-size:26px;line-height:1.35;margin:0 40px 8px 0;overflow-wrap:anywhere}
+#dlgT .tmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px;color:var(--mute);font-size:15px}
+#dlgT .tbody{margin-top:14px;font-size:17px}
+#dlgT .tbody .cm{margin:12px 0}
 .closedBox{margin-top:8px;color:var(--mute);font-size:16px}
 .closedBox summary{cursor:pointer;padding:6px 0}
 .empty,.status{color:var(--mute);padding:10px 2px}
@@ -143,6 +148,16 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
         <div class="err" id="eForm" role="alert"></div>
       </form>
       <div class="ok" id="done" hidden></div>
+    </div>
+  </dialog>
+
+  <dialog id="dlgT" aria-labelledby="tTitle">
+    <div class="card">
+      <button class="x" type="button" id="closeT" aria-label="Close">&times;</button>
+      <div class="tmeta" id="tMeta"></div>
+      <h2 id="tTitle"></h2>
+      <div class="tbody" id="tBody" aria-live="polite"></div>
+      <p style="margin:18px 0 0"><button class="btn alt" type="button" id="closeT2" data-t="close">ปิด</button></p>
     </div>
   </dialog>
 
@@ -242,6 +257,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
     document.title = (lang === 'th' ? 'แจ้งปัญหา / ขอฟีเจอร์' : 'Report a problem / Request a feature') + ' | SJR Accounting';
     renderList();
+    if (openX && dlgT.open) openTicket(openX);
     if (lastDone !== null && !$('done').hidden) showDone(lastDone, true);
   }
 
@@ -286,7 +302,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
     var item = div('card2' + (isMine ? ' mine' : ''));
     item.id = 'ticket-' + x.number;
     var head = document.createElement('button');
-    head.type = 'button'; head.setAttribute('aria-expanded', 'false'); head.className = 'head';
+    head.type = 'button'; head.setAttribute('aria-haspopup', 'dialog'); head.className = 'head';
     var top = div('top');
     top.appendChild(span('num', '#' + x.number));
     top.appendChild(span('kind', t('k' + x.kind.charAt(0).toUpperCase() + x.kind.slice(1))));
@@ -295,33 +311,44 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
     head.appendChild(top);
     head.appendChild(span('ttl2', x.title));
     head.appendChild(span('meta', t('updated') + ' ' + fmt(x.updatedAt)));
-    var body = div('body'); body.hidden = true;
-    var loaded = false;
-    head.addEventListener('click', function () {
-      var open = body.hidden;
-      body.hidden = !open; head.setAttribute('aria-expanded', String(open));
-      if (open && !loaded) { loaded = true; loadComments(x, body, function () { loaded = false; }); }
-    });
-    item.appendChild(head); item.appendChild(body);
+    head.addEventListener('click', function () { openTicket(x); });
+    item.appendChild(head);
     return item;
   }
-  function loadComments(x, body, onFail) {
-    body.textContent = t('loading');
+  var openX = null, openSeq = 0;
+  function openTicket(x) {
+    openX = x;
+    var mine = mineList().indexOf(x.number) >= 0;
+    var meta = $('tMeta'); meta.textContent = '';
+    meta.appendChild(span('num', '#' + x.number));
+    meta.appendChild(span('kind', t('k' + x.kind.charAt(0).toUpperCase() + x.kind.slice(1))));
+    meta.appendChild(span('chip ' + x.status, t('s_' + x.status) + (x.state === 'closed' ? ' · ' + t('closed') : '')));
+    if (mine) meta.appendChild(span('mineTag', t('mine')));
+    $('tTitle').textContent = x.title;
+    var body = $('tBody'); body.textContent = t('loading');
+    var seq = ++openSeq;
+    if (typeof dlgT.showModal === 'function') { if (!dlgT.open) dlgT.showModal(); } else dlgT.setAttribute('open', '');
     fetch(API + '/v1/tickets?ids=' + x.number).then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }).then(function (j) {
+      if (seq !== openSeq) return;
       body.textContent = '';
-      body.appendChild(div('meta', t('sent') + ' ' + fmt(x.createdAt) + ' · ' + t('statusL') + ': ' + t('s_' + x.status) + (x.state === 'closed' ? ' · ' + t('closed') : '')));
+      body.appendChild(div('meta', t('sent') + ' ' + fmt(x.createdAt) + ' · ' + t('updated') + ' ' + fmt(x.updatedAt)));
       var tk = (j.tickets || [])[0];
       var cs = tk ? tk.comments : [];
       if (!cs.length) body.appendChild(div('empty', t('noComments')));
       cs.forEach(function (c) { var d = div('cm'); var sm = document.createElement('small'); sm.textContent = t('team') + ' · ' + fmt(c.createdAt); d.appendChild(sm); d.appendChild(document.createTextNode(c.body)); body.appendChild(d); });
-    }).catch(function () { body.textContent = t('loadFail'); if (onFail) onFail(); });
+    }).catch(function () {
+      if (seq !== openSeq) return;
+      body.textContent = '';
+      body.appendChild(div('status', t('loadFail')));
+      var rb = document.createElement('button'); rb.type = 'button'; rb.className = 'btn alt'; rb.textContent = t('refresh'); rb.addEventListener('click', function () { openTicket(x); }); body.appendChild(rb);
+    });
   }
   function loadList() {
     loadErr = false; renderList();
     fetch(API + '/v1/public').then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }).then(function (j) {
       tickets = (j.tickets || []).filter(function (x) { return KINDS.indexOf(x.kind) >= 0 && STATUSES.indexOf(x.status) >= 0; });
       renderList();
-      if (location.hash.indexOf('#ticket-') === 0) { var el = $(location.hash.slice(1)); if (el) { el.scrollIntoView(); var h = el.querySelector('button.head'); if (h) h.click(); } }
+      if (location.hash.indexOf('#ticket-') === 0) { var hn = parseInt(location.hash.slice(8), 10); var hx = tickets.filter(function (q) { return q.number === hn; })[0]; if (hx) openTicket(hx); }
     }).catch(function () { loadErr = true; renderList(); });
   }
 
@@ -373,6 +400,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
   $('openForm').addEventListener('click', function () { ['eForm', 'eTitle', 'eDetails', 'eEmail'].forEach(function (id) { setErr(id, ''); }); if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', ''); var f = $('f'); if (!f.hidden) $('title').focus(); });
   $('closeDlg').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  var dlgT = $('dlgT');
+  function closeT() { openSeq++; openX = null; if (dlgT.close) dlgT.close(); else dlgT.removeAttribute('open'); }
+  $('closeT').addEventListener('click', closeT); $('closeT2').addEventListener('click', closeT);
+  dlgT.addEventListener('click', function (e) { if (e.target === dlgT) closeT(); });
+  dlgT.addEventListener('close', function () { openSeq++; openX = null; });
   applyLang(); loadList();
 })();
 </script>
