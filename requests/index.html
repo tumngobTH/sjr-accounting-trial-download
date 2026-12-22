@@ -66,8 +66,6 @@ select{font:inherit;font-size:16px;padding:7px 10px;border:1px solid #c5d2e6;bor
 .kind{font-size:13.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 7px;white-space:nowrap}
 .mineTag{font-size:13.5px;color:#1d4e8f;font-weight:700}
 .body{padding:0 18px 14px 76px;color:var(--ink);font-size:16.5px}
-.cm{border-left:3px solid var(--green);padding:2px 0 2px 12px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.cm small{display:block;color:var(--mute)}
 .road .item{border-left:5px solid var(--blue)}
 .road .item.s-building,.road .item.s-testing{border-left-color:#e0a800}
 .road .item{border-left:5px solid var(--blue)}
@@ -89,17 +87,47 @@ dialog .card{border:0;border-radius:0;position:relative}
 .card2 .top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px;font-size:13.5px;color:var(--mute)}
 .card2 .ttl2{font-weight:700;color:var(--navy);font-size:16.5px;line-height:1.4;overflow-wrap:anywhere}
 .more{display:block;width:100%;text-align:center}
-#dlgT{width:min(680px,calc(100vw - 24px))}
-#dlgT .card{padding:26px 26px 22px;max-height:calc(100vh - 24px);overflow-y:auto}
-#dlgT h2{font-size:26px;line-height:1.35;margin:0 40px 8px 0;overflow-wrap:anywhere}
-#dlgT .tmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px;color:var(--mute);font-size:15px}
-#dlgT .tbody{margin-top:14px;font-size:17px}
-#dlgT .tbody .cm{margin:12px 0}
+#dlgT{width:min(720px,calc(100vw - 24px));height:min(780px,calc(100vh - 24px));overflow:hidden;background:#fff}
+#dlgT[open]{display:flex}
+#dlgT.full{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0}
+.tx{display:flex;flex-direction:column;width:100%;min-height:0}
+.tbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 22px;border-bottom:1px solid var(--line);background:#fff;flex:none}
+.tmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:15px;min-width:0}
+.tacts{display:flex;gap:2px;flex:none}
+.ib{all:unset;box-sizing:border-box;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;cursor:pointer;color:var(--mute)}
+.ib:hover{background:#eef3fa;color:var(--navy)}
+.ib:focus-visible{outline:3px solid #b9d3f5;outline-offset:-3px}
+.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib .i-in{display:none}
+.ib[aria-pressed="true"] .i-in{display:block}
+.ib[aria-pressed="true"] .i-out{display:none}
+.tscroll{flex:1;overflow-y:auto;display:flex;flex-direction:column;min-height:0}
+.tin{width:100%;max-width:780px;margin:0 auto;padding:0 22px}
+.thead{background:#fff;border-bottom:1px solid var(--line);flex:none}
+.thead .tin{padding-top:22px;padding-bottom:18px}
+#dlgT h2{font-size:26px;line-height:1.35;margin:0 0 6px;overflow-wrap:anywhere}
+.tdates{color:var(--mute);font-size:15px}
+.thread{flex:1;background:#f1f5fb}
+.thread .tin{padding-top:22px;padding-bottom:44px}
+#dlgT.full .thead .tin{padding-top:34px}
+#dlgT.full h2{font-size:32px}
+.day{text-align:center;margin:4px 0 16px}
+.day span{display:inline-block;background:#e1e9f5;color:#4a5a7a;font-size:13.5px;border-radius:999px;padding:2px 12px}
+.msg{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px}
+.av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;letter-spacing:.02em}
+.bub{background:#fff;border-radius:4px 16px 16px 16px;padding:10px 15px 11px;box-shadow:0 1px 2px rgba(18,48,107,.1);min-width:0;max-width:min(640px,100%)}
+.bub .who{font-size:14px;font-weight:700;color:var(--navy);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.bub .who time{font-weight:400;color:var(--mute);font-size:13px}
+.bub .tx2{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16.5px;margin-top:2px}
+.bub.soft{background:transparent;box-shadow:none;border:1px dashed #c5d2e6;color:var(--mute);padding:8px 14px}
+.card2{transition:box-shadow .15s,transform .15s}
+.card2:hover{box-shadow:0 4px 14px rgba(18,48,107,.12);transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){.card2{transition:none}.card2:hover{transform:none}}
 .closedBox{margin-top:8px;color:var(--mute);font-size:16px}
 .closedBox summary{cursor:pointer;padding:6px 0}
 .empty,.status{color:var(--mute);padding:10px 2px}
 footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var(--mute);font-size:15px;text-align:center;margin-top:20px}
-@media(max-width:640px){h1{font-size:30px}.body{padding-left:18px}.tools a{display:none}body{font-size:17px}}
+@media(max-width:640px){#dlgT{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0}#expandT{display:none}.tin{padding-left:16px;padding-right:16px}h1{font-size:30px}.body{padding-left:18px}.tools a{display:none}body{font-size:17px}}
 </style>
 </head>
 <body>
@@ -152,12 +180,21 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
   </dialog>
 
   <dialog id="dlgT" aria-labelledby="tTitle">
-    <div class="card">
-      <button class="x" type="button" id="closeT" aria-label="Close">&times;</button>
-      <div class="tmeta" id="tMeta"></div>
-      <h2 id="tTitle"></h2>
-      <div class="tbody" id="tBody" aria-live="polite"></div>
-      <p style="margin:18px 0 0"><button class="btn alt" type="button" id="closeT2" data-t="close">ปิด</button></p>
+    <div class="tx">
+      <div class="tbar">
+        <div class="tmeta" id="tMeta"></div>
+        <div class="tacts">
+          <button class="ib" type="button" id="expandT" aria-pressed="false">
+            <svg class="i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            <svg class="i-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10h-6V4M4 14h6v6M14 10l7-7M3 21l7-7"/></svg>
+          </button>
+          <button class="ib" type="button" id="closeT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+      </div>
+      <div class="tscroll">
+        <div class="thead"><div class="tin"><h2 id="tTitle"></h2><div class="tdates" id="tDates"></div></div></div>
+        <div class="thread"><div class="tin" id="tBody" aria-live="polite"></div></div>
+      </div>
     </div>
   </dialog>
 
@@ -204,7 +241,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
       eUp: 'ตอนนี้บันทึกเรื่องไม่ได้ และยังไม่มีการสร้างเรื่องใดๆ กรุณาส่งใหม่อีกครั้งในอีกสักครู่',
       eNet: 'เชื่อมต่อไม่ได้ กรุณาตรวจอินเทอร์เน็ตแล้วลองใหม่', eOther: 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง',
       received: 'ได้รับเรื่องหมายเลข #{n} แล้ว', saved: 'เรื่องนี้จะแสดงในช่อง "รอตรวจสอบ" ของบอร์ดภายในไม่กี่นาที และมีป้าย "ของฉัน" บนเบราว์เซอร์นี้', another: 'ส่งเรื่องใหม่',
-      loading: 'กำลังโหลด...', loadFail: 'โหลดรายการไม่ได้ในตอนนี้ กรุณากดรีเฟรชอีกครั้ง', none: 'ยังไม่มีเรื่องที่ตรงกับตัวกรอง', close: 'ปิด',
+      loading: 'กำลังโหลด...', loadFail: 'โหลดรายการไม่ได้ในตอนนี้ กรุณากดรีเฟรชอีกครั้ง', none: 'ยังไม่มีเรื่องที่ตรงกับตัวกรอง', close: 'ปิด', expand: 'ขยายเต็มหน้า', collapse: 'ย่อกลับ',
       mine: 'ของฉัน', updated: 'อัปเดต', sent: 'แจ้งเมื่อ', statusL: 'สถานะ', team: 'ทีม SJR', noComments: 'ยังไม่มีข้อความจากทีม', closed: 'ปิดแล้ว'
     },
     en: {
@@ -228,7 +265,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
       eUp: 'The request could not be saved right now and nothing was created. Please send it again in a few minutes.',
       eNet: 'Could not connect. Please check your internet and try again.', eOther: 'Could not send. Please try again.',
       received: 'Request #{n} received', saved: 'It will show in the "Review" column of the board within a few minutes, marked "Mine" on this browser.', another: 'Send another',
-      loading: 'Loading...', loadFail: 'Could not load the list right now. Please press Refresh again.', none: 'No requests match the filters yet.', close: 'Close',
+      loading: 'Loading...', loadFail: 'Could not load the list right now. Please press Refresh again.', none: 'No requests match the filters yet.', close: 'Close', expand: 'Expand to full page', collapse: 'Collapse',
       mine: 'Mine', updated: 'Updated', sent: 'Sent', statusL: 'Status', team: 'SJR team', noComments: 'No messages from the team yet', closed: 'closed'
     }
   };
@@ -249,6 +286,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
     }
     return id;
   }
+  function fmtTime(iso) { try { return new Date(iso).toLocaleTimeString(lang === 'th' ? 'th-TH' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
   function fmt(iso) { try { return new Date(iso).toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } }
 
   function applyLang() {
@@ -256,7 +294,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
     document.querySelectorAll('[data-t]').forEach(function (el) { var v = T[lang][el.getAttribute('data-t')]; if (v) el.textContent = v; });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
     document.title = (lang === 'th' ? 'แจ้งปัญหา / ขอฟีเจอร์' : 'Report a problem / Request a feature') + ' | SJR Accounting';
-    renderList();
+    renderList(); syncFull();
     if (openX && dlgT.open) openTicket(openX);
     if (lastDone !== null && !$('done').hidden) showDone(lastDone, true);
   }
@@ -325,17 +363,28 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
     meta.appendChild(span('chip ' + x.status, t('s_' + x.status) + (x.state === 'closed' ? ' · ' + t('closed') : '')));
     if (mine) meta.appendChild(span('mineTag', t('mine')));
     $('tTitle').textContent = x.title;
+    $('tDates').textContent = t('sent') + ' ' + fmt(x.createdAt) + ' · ' + t('updated') + ' ' + fmt(x.updatedAt);
     var body = $('tBody'); body.textContent = t('loading');
     var seq = ++openSeq;
     if (typeof dlgT.showModal === 'function') { if (!dlgT.open) dlgT.showModal(); } else dlgT.setAttribute('open', '');
     fetch(API + '/v1/tickets?ids=' + x.number).then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }).then(function (j) {
       if (seq !== openSeq) return;
       body.textContent = '';
-      body.appendChild(div('meta', t('sent') + ' ' + fmt(x.createdAt) + ' · ' + t('updated') + ' ' + fmt(x.updatedAt)));
       var tk = (j.tickets || [])[0];
       var cs = tk ? tk.comments : [];
-      if (!cs.length) body.appendChild(div('empty', t('noComments')));
-      cs.forEach(function (c) { var d = div('cm'); var sm = document.createElement('small'); sm.textContent = t('team') + ' · ' + fmt(c.createdAt); d.appendChild(sm); d.appendChild(document.createTextNode(c.body)); body.appendChild(d); });
+      if (!cs.length) {
+        var e = div('msg'); e.appendChild(div('av', 'SJR')); e.appendChild(div('bub soft', t('noComments'))); body.appendChild(e);
+      }
+      var lastDay = '';
+      cs.forEach(function (c) {
+        var day = fmt(c.createdAt);
+        if (day !== lastDay) { var dd = div('day'); dd.appendChild(span('', day)); body.appendChild(dd); lastDay = day; }
+        var m = div('msg'); m.appendChild(div('av', 'SJR'));
+        var bub = div('bub'), who = div('who');
+        who.appendChild(span('', t('team')));
+        var tm = document.createElement('time'); tm.textContent = fmtTime(c.createdAt); who.appendChild(tm);
+        bub.appendChild(who); bub.appendChild(div('tx2', c.body)); m.appendChild(bub); body.appendChild(m);
+      });
     }).catch(function () {
       if (seq !== openSeq) return;
       body.textContent = '';
@@ -402,10 +451,18 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   var dlgT = $('dlgT');
   function closeT() { openSeq++; openX = null; if (dlgT.close) dlgT.close(); else dlgT.removeAttribute('open'); }
-  $('closeT').addEventListener('click', closeT); $('closeT2').addEventListener('click', closeT);
+  $('closeT').addEventListener('click', closeT);
+  var full = localStorage.getItem('sjr_req_full') === '1';
+  function syncFull() {
+    dlgT.classList.toggle('full', full);
+    var b = $('expandT'); b.setAttribute('aria-pressed', String(full));
+    b.title = t(full ? 'collapse' : 'expand'); b.setAttribute('aria-label', b.title);
+    $('closeT').title = t('close'); $('closeT').setAttribute('aria-label', t('close'));
+  }
+  $('expandT').addEventListener('click', function () { full = !full; localStorage.setItem('sjr_req_full', full ? '1' : '0'); syncFull(); });
   dlgT.addEventListener('click', function (e) { if (e.target === dlgT) closeT(); });
   dlgT.addEventListener('close', function () { openSeq++; openX = null; });
-  applyLang(); loadList();
+  syncFull(); applyLang(); loadList();
 })();
 </script>
 </body>
