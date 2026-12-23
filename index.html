@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="utf-8">
@@ -10,136 +10,310 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://trial.sjrprofessional.com/">
 <meta property="og:image" content="https://trial.sjrprofessional.com/og.png">
+<meta name="theme-color" content="#f4f1ec">
+<link rel="preload" href="fonts/wixtext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="shots/invoices.webp" as="image" type="image/webp">
 <style>
-:root{--navy:#12306b;--blue:#2f6fbd;--green:#1f9d55;--bg:#f6f9fd;--card:#fff;--ink:#1c2740;--mute:#5a6785;--line:#dfe7f3}
+@font-face{font-family:"Wix Madefor Text";src:url("fonts/wixtext.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Wix Madefor Display";src:url("fonts/wixdisplay500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Wix Madefor Display";src:url("fonts/wixdisplay600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Thai";src:url("fonts/ibm-plex-sans-thai_latest_thai-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"IBM Plex Sans Thai";src:url("fonts/ibm-plex-sans-thai_latest_thai-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"IBM Plex Sans Thai";src:url("fonts/ibm-plex-sans-thai_latest_thai-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+
+:root{
+  color-scheme:light;
+  --paper:oklch(96% .007 75);
+  --card:oklch(99.5% .003 75);
+  --sunken:oklch(93% .009 75);
+  --rule:oklch(88% .010 75);
+  --edge:oklch(62% .012 75);
+  --ink:oklch(22% .020 268);
+  --ink-2:oklch(35% .020 268);
+  --muted:oklch(46% .020 268);
+  --accent:oklch(46% .16 274);
+  --accent-hover:oklch(41% .16 274);
+  --accent-ink:oklch(98.5% .006 274);
+  --accent-text:oklch(42% .16 274);
+  --open:oklch(44% .09 55);
+  --open-soft:oklch(94.5% .04 70);
+  --open-rule:oklch(85% .06 70);
+  --sans:"Wix Madefor Text","IBM Plex Sans Thai",system-ui,"Segoe UI",sans-serif;
+  --display:"Wix Madefor Display","IBM Plex Sans Thai",system-ui,"Segoe UI",sans-serif;
+  --max:1120px;
+  --dur:6s;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:"Leelawadee UI","Noto Sans Thai","Sarabun",Tahoma,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:18px}
-a{color:var(--blue)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-header.top{background:#fff;border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{font-weight:700;color:var(--navy);font-size:20px;text-decoration:none}
-.brand b{color:var(--green)}
-nav a{margin-left:20px;text-decoration:none;color:var(--mute);font-size:16px}
-.hero{background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);padding:48px 0 36px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
-.hero h1{font-size:46px;line-height:1.25;color:var(--navy);margin:0 0 14px}
-.hero h1 b{color:var(--green)}
-.hero p.lead{font-size:20px;color:var(--mute);margin:0 0 24px}
-.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:21px;padding:15px 30px;border-radius:12px;box-shadow:0 6px 16px rgba(31,157,85,.28)}
-.btn:hover{background:#188548}
-.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none;font-size:17px;padding:12px 22px;margin-left:10px}
-.small{font-size:15px;color:var(--mute);margin-top:12px}
-.hero img{width:100%;border-radius:20px;box-shadow:0 14px 40px rgba(18,48,107,.16)}
-section{padding:44px 0}
-h2{font-size:32px;color:var(--navy);margin:0 0 6px}
-.sub{color:var(--mute);margin:0 0 26px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.card h3{margin:0 0 6px;font-size:20px;color:var(--navy)}
-.card p{margin:0;color:var(--mute);font-size:16.5px}
-.ico{font-size:30px;margin-bottom:8px}
-.steps{counter-reset:s;display:grid;gap:16px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px 20px 78px;position:relative}
-.step:before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:18px;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center}
-.step h3{margin:0 0 4px;font-size:20px;color:var(--navy)}
-.step p{margin:0;color:var(--mute)}
-.warn{background:#fff8e6;border:1px solid #f1d98c;border-radius:16px;padding:22px 24px}
-.warn h3{margin:0 0 8px;color:#7a5a00;font-size:21px}
-.warn ol{margin:8px 0 0 22px;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+a{color:var(--accent-text)}
+:focus-visible{outline:3px solid oklch(52% .17 274);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.25;margin:0;letter-spacing:-.01em}
+.skip{position:absolute;left:-999px;top:8px;background:var(--card);padding:8px 14px;border-radius:6px;z-index:10}
+.skip:focus{left:8px}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in oklch,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{white-space:nowrap;font:600 19px/1 var(--display);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.top nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.top nav a{white-space:nowrap;color:var(--ink-2);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px}
+.top nav a:hover{background:var(--sunken);color:var(--ink)}
+
+/* hero */
+.hero{padding:56px 0 32px;text-align:center}
+.hero h1{font-size:clamp(32px,5vw,54px);max-width:16em;margin:0 auto;text-wrap:balance}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--ink-2);max-width:34em;margin:18px auto 0;text-wrap:balance}
+.cta{margin-top:32px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font:600 20px/1 var(--display);padding:20px 34px;border-radius:12px;box-shadow:0 1px 0 oklch(30% .15 274),0 8px 22px -10px oklch(40% .16 274 / .55);transition:background .15s,transform .15s}
+.btn:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.btn svg{width:22px;height:22px;flex:none}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;margin:0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.facts li+li{position:relative}
+.facts li+li::before{content:"";position:absolute;left:-12px;top:.55em;width:1px;height:.9em;background:var(--rule)}
+.more{font-size:15px}
+
+/* tour (slideshow) */
+.tour{padding:24px 0 64px}
+.frame{position:relative;border:1px solid var(--rule);border-radius:12px;background:var(--card);overflow:hidden;box-shadow:0 24px 50px -30px oklch(30% .05 268 / .45),0 2px 6px oklch(30% .05 268 / .08)}
+.frame .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;height:36px;padding:0 14px;background:var(--sunken);border-bottom:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.frame .bar b{font-weight:500;color:var(--ink-2)}
+.stage{position:relative;aspect-ratio:16/9;background:var(--card)}
+.slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .5s ease}
+.slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.arrow{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:color-mix(in oklch,var(--card) 92%,transparent);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s}
+.frame:hover .arrow,.arrow:focus-visible{opacity:1}
+.arrow:hover{background:var(--card);border-color:var(--edge)}
+.arrow svg{width:18px;height:18px}
+.prev{left:14px}.next{right:14px}
+.caption{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:start;margin-top:22px;min-height:6.4em}
+.caption h2{font-size:22px}
+.caption p{margin:6px 0 0;color:var(--ink-2);max-width:46em}
+.ctl{background:none;border:1px solid var(--rule);border-radius:8px;color:var(--muted);font:500 14px/1 var(--sans);padding:10px 14px;cursor:pointer}
+.ctl:hover{border-color:var(--edge);color:var(--ink)}
+.tabs{display:flex;margin:8px 0 0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--rule)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs li{flex:1 0 auto}
+.tab{position:relative;display:block;width:100%;background:none;border:0;padding:14px 16px 12px;font:500 15px/1.3 var(--sans);color:var(--muted);cursor:pointer;text-align:left;white-space:nowrap}
+.tab::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink)}
+.tab[aria-selected="true"]::before{transform:scaleX(1)}
+.playing .tab[aria-selected="true"]::before{animation:fill var(--dur) linear forwards}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.also-h{margin:34px 0 0;font:600 14px/1 var(--sans);color:var(--muted)}
+.also{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--ink-2);font-size:16px}
+.also li::before{content:"+";color:var(--accent-text);font-weight:600;margin-right:8px}
+
+/* sections */
+section.s{padding:64px 0;border-top:1px solid var(--rule)}
+section.s h2.t{font-size:clamp(26px,3.4vw,36px)}
+.sub{color:var(--muted);margin:8px 0 0}
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);counter-reset:s}
+.steps li{counter-increment:s;padding:0 28px 0 0}
+.steps li+li{padding-left:28px;border-left:1px solid var(--rule)}
+.steps li::before{content:counter(s);display:block;font:600 56px/1 var(--display);color:var(--accent);margin-bottom:14px;letter-spacing:-.03em}
+.steps h3{font-size:20px}
+.steps p{margin:8px 0 0;color:var(--ink-2);font-size:16px}
+code{font:500 .9em ui-monospace,Consolas,monospace;background:var(--sunken);padding:2px 6px;border-radius:5px;word-break:break-all}
+kbd{font:600 .9em var(--sans);background:var(--card);border:1px solid var(--edge);border-bottom-width:2px;border-radius:6px;padding:1px 8px}
+.warn{margin-top:44px;background:var(--open-soft);border:1px solid var(--open-rule);border-radius:12px;padding:26px 28px;display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}
+.warn h3{font-size:20px;color:var(--open)}
+.warn p{margin:10px 0 0;font-size:16px;color:var(--ink-2)}
+.warn ol{margin:12px 0 0;padding-left:22px;font-size:16px}
 .warn li{margin:4px 0}
-code{overflow-wrap:anywhere}
-kbd{background:#fff;border:1px solid #d6c27a;border-bottom-width:2px;border-radius:6px;padding:1px 8px;font-family:inherit;font-weight:700;color:#5b4300}
-.note{background:#eef5ff;border:1px solid #cfe0fa;border-radius:16px;padding:20px 24px;color:#26406f}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;margin-bottom:12px}
-summary{cursor:pointer;font-weight:700;color:var(--navy)}
-details p{margin:10px 0 0;color:var(--mute)}
-footer{border-top:1px solid var(--line);background:#fff;padding:26px 0;color:var(--mute);font-size:15px;text-align:center}
-@media(max-width:820px){
- .hero .wrap{grid-template-columns:1fr}
- .hero h1{font-size:34px}
- .grid{grid-template-columns:1fr}
- nav{display:none}
- .btn.alt{margin:12px 0 0}
- body{font-size:17px}
+.warn img{width:100%;max-width:420px;height:auto;border-radius:10px;border:1px solid var(--open-rule);display:block}
+.warn .cap{font-size:14px;color:var(--muted)}
+.note{font-size:16px;color:var(--ink-2);max-width:46em;margin:0}
+.note b{color:var(--ink);font-family:var(--display)}
+details{border-bottom:1px solid var(--rule)}
+details:first-of-type{border-top:1px solid var(--rule);margin-top:28px}
+summary{cursor:pointer;list-style:none;padding:18px 0;font:500 18px/1.4 var(--sans);display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent-text);font-weight:500;font-size:22px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 20px;color:var(--ink-2);max-width:46em;font-size:16px}
+footer{border-top:1px solid var(--rule);padding:32px 0 48px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+
+@media (max-width:860px){
+  .steps{grid-template-columns:1fr;gap:28px}
+  .steps li,.steps li+li{padding:0;border:0}
+  .steps li+li{padding-top:28px;border-top:1px solid var(--rule)}
+  .warn{grid-template-columns:1fr;padding:22px 20px}
+  .arrow{display:none}
+  .caption{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .top .wrap{gap:8px}
+  .brand{font-size:17px}
+  .top nav{flex-wrap:nowrap;gap:0}
+  .top nav a{padding:8px 6px;font-size:13px}
+  .top nav a.opt{display:none}
+  .facts{flex-direction:column;align-items:center;gap:2px}
+  .facts li+li::before{display:none}
+  .frame{margin:0 -18px;border-radius:0;border-left:0;border-right:0}
+  .hero{padding:44px 0 24px}
+  .btn{width:100%;justify-content:center;padding:20px 22px}
+  .frame .bar{display:none}
+  .caption{min-height:9em}
+  section.s{padding:48px 0}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#install">ข้ามไปวิธีติดตั้ง</a>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="#">SJR <b>Accounting</b></a>
-  <nav><a href="#features">ความสามารถ</a><a href="#install">วิธีติดตั้ง</a><a href="#faq">คำถามที่พบบ่อย</a><a href="/requests/">แจ้งปัญหา / ขอฟีเจอร์</a></nav>
+<a class="brand" href="#">SJR Accounting</a>
+<nav aria-label="เมนูหลัก"><a class="opt" href="#tour">ความสามารถ</a><a href="#install">วิธีติดตั้ง</a><a class="opt" href="#faq">คำถามที่พบบ่อย</a><a href="/requests/">แจ้งปัญหา / ขอฟีเจอร์</a></nav>
 </div></header>
 
+<main>
 <div class="hero"><div class="wrap">
-  <div>
-    <h1>โปรแกรมบัญชี <b>SJR</b><br>ทดลองใช้บน Windows</h1>
-    <p class="lead">สแกนใบเสร็จด้วย AI รองรับเงินต่างประเทศ และนำเข้าข้อมูลจาก Excel ติดตั้งเองได้ในไม่กี่นาที</p>
-    <a class="btn" href="https://github.com/tumngobTH/sjr-accounting-trial-download/releases/latest/download/SJR-Accounting-Trial-Download.exe">ดาวน์โหลดรุ่นทดลอง</a>
-    <a class="btn alt" href="#install">ดูวิธีติดตั้ง</a>
-    <p class="small">สำหรับ Windows 10 / 11 · ไฟล์ประมาณ 120 MB · ดาวน์โหลดจาก GitHub</p>
-  </div>
-  <img src="hero.jpg" alt="โปรแกรมบัญชี SJR Accounting บนโน้ตบุ๊ก มีการสแกนใบเสร็จและแดชบอร์ด">
+<h1>โปรแกรมบัญชี SJR ทดลองใช้บน Windows</h1>
+<p class="lead">สแกนใบเสร็จด้วย AI รองรับเงินต่างประเทศ และนำเข้าข้อมูลจาก Excel ติดตั้งเองได้ในไม่กี่นาที</p>
+<div class="cta">
+<a class="btn" href="https://github.com/tumngobTH/sjr-accounting-trial-download/releases/latest/download/SJR-Accounting-Trial-Download.exe">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+ดาวน์โหลดรุ่นทดลอง</a>
+<ul class="facts"><li>สำหรับ Windows 10 / 11</li><li>ไฟล์ประมาณ 120 MB</li><li>ดาวน์โหลดจาก GitHub</li></ul>
+<a class="more" href="#install">ดูวิธีติดตั้ง 3 ขั้นตอน</a>
+</div>
 </div></div>
 
-<section id="features"><div class="wrap">
-  <h2>ทำอะไรได้บ้าง</h2>
-  <p class="sub">ฟีเจอร์หลักของรุ่นทดลองล่าสุด</p>
-  <div class="grid">
-    <div class="card"><div class="ico">🧾</div><h3>สแกนใบเสร็จด้วย AI</h3><p>ถ่ายหรืออัปโหลดใบเสร็จ แล้วให้ AI อ่านข้อมูลมาใส่ให้ ใช้คีย์ Google Gemini ของคุณเอง ตั้งค่าครั้งเดียวในโปรแกรม</p></div>
-    <div class="card"><div class="ico">🌏</div><h3>เงินต่างประเทศ</h3><p>บิลซื้อและใบแจ้งหนี้เป็นสกุลเงินต่างประเทศ พร้อมตีราคาใหม่ปลายเดือนและบันทึกบัญชีให้</p></div>
-    <div class="card"><div class="ico">📊</div><h3>นำเข้าจาก Excel</h3><p>นำเข้ารายการซื้อและรายการขายจากไฟล์ Excel ลดการคีย์ซ้ำ</p></div>
-    <div class="card"><div class="ico">⚡</div><h3>เพิ่มสินค้าได้ทันที</h3><p>ขณะกรอกใบซื้อ ถ้ายังไม่มีสินค้า เพิ่มได้เลยโดยไม่ต้องออกจากหน้า</p></div>
-    <div class="card"><div class="ico">💾</div><h3>สำรองและกู้คืนข้อมูล</h3><p>สำรองข้อมูลเป็นไฟล์ และกู้คืนเมื่อย้ายเครื่องหรือย้ายที่ทำงาน</p></div>
-    <div class="card"><div class="ico">🖥️</div><h3>ติดตั้งง่าย ไม่ต้องใช้ Docker</h3><p>ติดตั้งเหมือนโปรแกรมทั่วไป มีฐานข้อมูลในตัว ไม่ต้องตั้งค่าเซิร์ฟเวอร์เอง</p></div>
-  </div>
+<section class="tour" id="tour" aria-label="ตัวอย่างหน้าจอโปรแกรม"><div class="wrap" id="tourwrap">
+<div class="frame" id="deck" role="group" aria-roledescription="สไลด์โชว์" aria-label="ตัวอย่างหน้าจอโปรแกรม SJR Accounting">
+<div class="bar" aria-hidden="true"><b>SJR Accounting Trial</b><span>หน้าจอจริงจากโปรแกรม ข้อมูลในภาพเป็นข้อมูลสมมติ</span></div>
+<div class="stage">
+<figure class="slide on" data-t="ใบแจ้งหนี้" data-d="ออกใบเสนอราคา ใบแจ้งหนี้ ใบวางบิล และใบเสร็จรับเงิน ดูสถานะรอชำระและชำระแล้วได้ในหน้าเดียว"><img src="shots/invoices.webp" width="1600" height="900" alt="หน้ารายการใบแจ้งหนี้ในโปรแกรม SJR Accounting แสดงเลขที่เอกสาร ลูกค้า ยอดรวม และสถานะ"></figure>
+<figure class="slide" data-t="นำเข้าจาก Excel" data-d="นำเข้ารายการซื้อและรายการขายจากไฟล์ Excel ลดการคีย์ซ้ำ มีไฟล์แบบฟอร์มให้ดาวน์โหลด"><img src="shots/excel.webp" width="1600" height="900" loading="lazy" alt="หน้าต่างนำเข้าใบแจ้งหนี้จากไฟล์ Excel"></figure>
+<figure class="slide" data-t="สแกนใบเสร็จด้วย AI และสำรองข้อมูล" data-d="ให้ AI อ่านใบเสร็จมาใส่ให้ โดยใช้คีย์ Google Gemini ของคุณเอง และสำรองข้อมูลทั้งหมดเป็นไฟล์เดียวเมื่อต้องการย้ายเครื่อง"><img src="shots/ai-backup.webp" width="1600" height="900" loading="lazy" alt="หน้ารุ่นทดลองใช้ มีช่องใส่คีย์ Google Gemini สำหรับสแกนใบเสร็จ และปุ่มสำรองข้อมูล"></figure>
+<figure class="slide" data-t="เอกสารทีละใบ" data-d="เปิดดูใบแจ้งหนี้ทีละใบ พร้อมรายการและยอดรวม"><img src="shots/invoice.webp" width="1600" height="900" loading="lazy" alt="หน้ารายละเอียดใบแจ้งหนี้หนึ่งใบ"></figure>
+<figure class="slide" data-t="สมุดรายวัน" data-d="รายการบัญชีทั้งหมดอยู่ในสมุดรายวัน ค้นหาและกรองตามประเภทเอกสารได้"><img src="shots/journal.webp" width="1600" height="900" loading="lazy" alt="หน้าสมุดรายวันทั่วไป แสดงเลขที่รายการ วันที่ รายละเอียด และจำนวนเงิน"></figure>
+<figure class="slide" data-t="งบกำไรขาดทุน" data-d="ดูรายได้ ค่าใช้จ่าย และกำไรขาดทุนรายเดือน เลือกปีที่ต้องการได้"><img src="shots/profit-loss.webp" width="1600" height="900" loading="lazy" alt="รายงานงบกำไรขาดทุนรายเดือน"></figure>
+<figure class="slide" data-t="งบทดลอง" data-d="ดูยอดเดบิตและเครดิตของแต่ละบัญชีในรายงานเดียว"><img src="shots/trial-balance.webp" width="1600" height="900" loading="lazy" alt="รายงานงบทดลอง"></figure>
+</div>
+<button class="arrow prev" type="button" aria-label="สไลด์ก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+<button class="arrow next" type="button" aria-label="สไลด์ถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
+<div class="caption"><div aria-live="polite"><h2 id="cap-t"></h2><p id="cap-d"></p></div><button class="ctl" id="toggle" type="button">หยุดเลื่อนอัตโนมัติ</button></div>
+<ul class="tabs" role="tablist" aria-label="เลือกหน้าจอ" id="tabs"></ul>
+
+<p class="also-h">และยังมี</p>
+<ul class="also">
+<li>เงินต่างประเทศ ตีราคาใหม่ปลายเดือนให้</li>
+<li>เพิ่มสินค้าระหว่างกรอกใบซื้อได้ทันที</li>
+<li>ติดตั้งเหมือนโปรแกรมทั่วไป ไม่ต้องใช้ Docker</li>
+</ul>
 </div></section>
 
-<section id="install"><div class="wrap">
-  <h2>วิธีติดตั้ง 3 ขั้นตอน</h2>
-  <p class="sub">ใช้เวลาไม่กี่นาที</p>
-  <div class="steps">
-    <div class="step"><h3>ดาวน์โหลดไฟล์</h3><p>กดปุ่ม “ดาวน์โหลดรุ่นทดลอง” ด้านบน ไฟล์ชื่อ <code>SJR-Accounting-Trial-Download.exe</code> ถ้าเบราว์เซอร์ถามว่าจะเก็บไฟล์ไหม ให้เลือก “เก็บไว้” (Keep)</p></div>
-    <div class="step"><h3>เปิดไฟล์ และผ่านหน้าเตือนของ Windows</h3><p>ดับเบิลคลิกไฟล์ที่ดาวน์โหลด หากขึ้นหน้าจอสีน้ำเงินเตือน ให้ทำตามกรอบสีเหลืองด้านล่าง</p></div>
-    <div class="step"><h3>รอติดตั้ง แล้วเปิดโปรแกรม</h3><p>โปรแกรมติดตั้งให้เอง แล้วมีไอคอน “SJR Accounting Trial” บนหน้าจอ ดับเบิลคลิกเพื่อเริ่มใช้งาน</p></div>
-  </div>
+<section class="s" id="install"><div class="wrap">
+<h2 class="t">วิธีติดตั้ง 3 ขั้นตอน</h2>
+<p class="sub">ใช้เวลาไม่กี่นาที</p>
+<ol class="steps">
+<li><h3>ดาวน์โหลดไฟล์</h3><p>กดปุ่ม “ดาวน์โหลดรุ่นทดลอง” ด้านบน ไฟล์ชื่อ <code>SJR-Accounting-Trial-Download.exe</code> ถ้าเบราว์เซอร์ถามว่าจะเก็บไฟล์ไหม ให้เลือก “เก็บไว้” (Keep)</p></li>
+<li><h3>เปิดไฟล์ และผ่านหน้าเตือนของ Windows</h3><p>ดับเบิลคลิกไฟล์ที่ดาวน์โหลด หากขึ้นหน้าจอสีน้ำเงินเตือน ให้ทำตามกรอบสีส้มด้านล่าง</p></li>
+<li><h3>รอติดตั้ง แล้วเปิดโปรแกรม</h3><p>โปรแกรมติดตั้งให้เอง แล้วมีไอคอน “SJR Accounting Trial” บนหน้าจอ ดับเบิลคลิกเพื่อเริ่มใช้งาน</p></li>
+</ol>
 
-  <div class="warn" style="margin-top:22px">
-    <h3>⚠️ Windows ขึ้นหน้าเตือนสีน้ำเงิน ทำอย่างไร</h3>
-    <p style="margin:0">Windows จะเตือนกับโปรแกรมใหม่ที่ยังมีคนดาวน์โหลดไม่มากพอ ไม่ได้แปลว่าไฟล์เสียหาย หากเห็นข้อความ “Windows protected your PC” ให้:</p>
-    <ol>
-      <li>กด <kbd>ข้อมูลเพิ่มเติม</kbd> (More info) ที่ตัวหนังสือสีน้ำเงินในหน้าต่าง</li>
-      <li>กด <kbd>เรียกใช้อยู่ดี</kbd> (Run anyway) ที่ปุ่มซึ่งปรากฏขึ้นมาด้านล่าง</li>
-    </ol>
-    <p style="margin:14px 0 6px"><b>หากขึ้นหน้าต่าง “Open File - Security Warning” แบบนี้ ให้กด <kbd>Run</kbd></b></p>
-    <img src="warn-run.png" alt="หน้าต่าง Open File - Security Warning ของ Windows ให้กดปุ่ม Run" style="max-width:100%;width:420px;border-radius:10px;border:1px solid #e6d9a6">
-    <p class="small" style="margin-bottom:0">ชื่อปุ่มอาจต่างกันเล็กน้อยตามภาษาของ Windows ที่เครื่องคุณ ดาวน์โหลดจากหน้านี้หรือจากหน้า GitHub ของเราเท่านั้น</p>
-  </div>
+<div class="warn">
+<div>
+<h3>Windows ขึ้นหน้าเตือนสีน้ำเงิน ทำอย่างไร</h3>
+<p>Windows จะเตือนกับโปรแกรมใหม่ที่ยังมีคนดาวน์โหลดไม่มากพอ ไม่ได้แปลว่าไฟล์เสียหาย หากเห็นข้อความ “Windows protected your PC” ให้:</p>
+<ol>
+<li>กด <kbd>ข้อมูลเพิ่มเติม</kbd> (More info) ที่ตัวหนังสือสีน้ำเงินในหน้าต่าง</li>
+<li>กด <kbd>เรียกใช้อยู่ดี</kbd> (Run anyway) ที่ปุ่มซึ่งปรากฏขึ้นมาด้านล่าง</li>
+</ol>
+<p class="cap">ชื่อปุ่มอาจต่างกันเล็กน้อยตามภาษาของ Windows ที่เครื่องคุณ ดาวน์โหลดจากหน้านี้หรือจากหน้า GitHub ของเราเท่านั้น</p>
+</div>
+<div>
+<p style="margin:0 0 10px"><b>หากขึ้นหน้าต่าง “Open File - Security Warning” แบบนี้ ให้กด <kbd>Run</kbd></b></p>
+<img src="warn-run.png" width="420" alt="หน้าต่าง Open File - Security Warning ของ Windows ให้กดปุ่ม Run">
+</div>
+</div>
 </div></section>
 
-<section><div class="wrap">
-  <div class="note">
-    <b>เรื่องความเป็นส่วนตัวของฟีเจอร์สแกนด้วย AI</b><br>
-    ฟีเจอร์นี้ใช้คีย์ Google Gemini ของคุณเอง เมื่อกดสแกน ภาพใบเสร็จจะถูกส่งไปให้ Google ประมวลผล ข้อมูลบัญชีอื่นของคุณเก็บอยู่ในเครื่องคุณ หากไม่ตั้งคีย์ โปรแกรมจะปิดการสแกนและใช้งานส่วนอื่นได้ตามปกติ
-  </div>
+<section class="s"><div class="wrap">
+<p class="note"><b>เรื่องความเป็นส่วนตัวของฟีเจอร์สแกนด้วย AI</b><br>
+ฟีเจอร์นี้ใช้คีย์ Google Gemini ของคุณเอง เมื่อกดสแกน ภาพใบเสร็จจะถูกส่งไปให้ Google ประมวลผล ข้อมูลบัญชีอื่นของคุณเก็บอยู่ในเครื่องคุณ หากไม่ตั้งคีย์ โปรแกรมจะปิดการสแกนและใช้งานส่วนอื่นได้ตามปกติ</p>
 </div></section>
 
-<section id="faq"><div class="wrap">
-  <h2>คำถามที่พบบ่อย</h2>
-  <p class="sub">&nbsp;</p>
-  <details><summary>ต้องมี Docker หรือติดตั้งฐานข้อมูลเองไหม</summary><p>ไม่ต้อง รุ่นทดลองมีฐานข้อมูลมาในตัวและติดตั้งได้เหมือนโปรแกรม Windows ทั่วไป</p></details>
-  <details><summary>ข้อมูลของฉันเก็บอยู่ที่ไหน</summary><p>เก็บในคอมพิวเตอร์ของคุณเอง สำรองข้อมูลเป็นไฟล์ได้จากในโปรแกรม และกู้คืนเมื่อย้ายเครื่อง</p></details>
-  <details><summary>รุ่นใหม่ออกแล้วต้องติดตั้งใหม่ไหม</summary><p>โปรแกรมตรวจสอบรุ่นใหม่ให้เอง หรือดาวน์โหลดรุ่นล่าสุดจากหน้านี้ได้เสมอ</p></details>
-  <details><summary>ทำไมต้องใช้คีย์ Gemini ของตัวเองสำหรับสแกนใบเสร็จ</summary><p>เพื่อให้ใบเสร็จของคุณถูกส่งไปที่บัญชี Google ของคุณเองเท่านั้น คุณขอคีย์ได้ที่ Google AI Studio และกำหนดวงเงินการใช้งานเองได้ที่ฝั่ง Google</p></details>
-  <details><summary>ไฟล์ปลอดภัยไหม</summary><p>ไฟล์ติดตั้งเผยแพร่ผ่านหน้า GitHub ของเราโดยตรง คำเตือนสีน้ำเงินของ Windows เกิดจากโปรแกรมยังใหม่และยังไม่มีใบรับรองลงนามดิจิทัล</p></details>
+<section class="s" id="faq"><div class="wrap">
+<h2 class="t">คำถามที่พบบ่อย</h2>
+<details><summary>ต้องมี Docker หรือติดตั้งฐานข้อมูลเองไหม</summary><p>ไม่ต้อง รุ่นทดลองมีฐานข้อมูลมาในตัวและติดตั้งได้เหมือนโปรแกรม Windows ทั่วไป</p></details>
+<details><summary>ข้อมูลของฉันเก็บอยู่ที่ไหน</summary><p>เก็บในคอมพิวเตอร์ของคุณเอง สำรองข้อมูลเป็นไฟล์ได้จากในโปรแกรม และกู้คืนเมื่อย้ายเครื่อง</p></details>
+<details><summary>รุ่นใหม่ออกแล้วต้องติดตั้งใหม่ไหม</summary><p>โปรแกรมตรวจสอบรุ่นใหม่ให้เอง หรือดาวน์โหลดรุ่นล่าสุดจากหน้านี้ได้เสมอ</p></details>
+<details><summary>ทำไมต้องใช้คีย์ Gemini ของตัวเองสำหรับสแกนใบเสร็จ</summary><p>เพื่อให้ใบเสร็จของคุณถูกส่งไปที่บัญชี Google ของคุณเองเท่านั้น คุณขอคีย์ได้ที่ Google AI Studio และกำหนดวงเงินการใช้งานเองได้ที่ฝั่ง Google</p></details>
+<details><summary>ไฟล์ปลอดภัยไหม</summary><p>ไฟล์ติดตั้งเผยแพร่ผ่านหน้า GitHub ของเราโดยตรง คำเตือนสีน้ำเงินของ Windows เกิดจากโปรแกรมยังใหม่และยังไม่มีใบรับรองลงนามดิจิทัล</p></details>
 </div></section>
+</main>
 
 <footer><div class="wrap">
-  © SJR Accounting · รุ่นทดลองสำหรับ Windows ·
-  <a href="https://github.com/tumngobTH/sjr-accounting-trial-download/releases/latest">ดูรุ่นทั้งหมดและบันทึกการเปลี่ยนแปลง</a>
+<span>© SJR Accounting · รุ่นทดลองสำหรับ Windows</span>
+<a href="https://github.com/tumngobTH/sjr-accounting-trial-download/releases/latest">ดูรุ่นทั้งหมดและบันทึกการเปลี่ยนแปลง</a>
 </div></footer>
 
+<script>
+(function(){
+  var deck=document.getElementById('deck'),wrap=document.getElementById('tourwrap'),
+      slides=[].slice.call(deck.querySelectorAll('.slide')),
+      tabsEl=document.getElementById('tabs'),capT=document.getElementById('cap-t'),capD=document.getElementById('cap-d'),
+      toggle=document.getElementById('toggle'),DUR=6000,i=0,timer=null,
+      reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      auto=!reduce,held=false,offscreen=false;
+  document.documentElement.style.setProperty('--dur',DUR+'ms');
+  var tabs=slides.map(function(s,n){
+    var li=document.createElement('li'),b=document.createElement('button');
+    b.type='button';b.className='tab';b.setAttribute('role','tab');b.textContent=s.dataset.t;
+    b.addEventListener('click',function(){auto=false;go(n)});
+    li.appendChild(b);tabsEl.appendChild(li);return b;
+  });
+  function playing(){return auto&&!held&&!offscreen&&!document.hidden}
+  function restart(){
+    clearTimeout(timer);
+    wrap.classList.remove('playing');
+    void wrap.offsetWidth;
+    if(playing()){wrap.classList.add('playing');timer=setTimeout(function(){go(i+1)},DUR)}
+  }
+  function go(n){
+    i=(n+slides.length)%slides.length;
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k===i?'false':'true')});
+    tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i?'true':'false');t.tabIndex=k===i?0:-1});
+    capT.textContent=slides[i].dataset.t;capD.textContent=slides[i].dataset.d;
+    var nx=slides[(i+1)%slides.length].querySelector('img');if(nx)nx.loading='eager';
+    if(tabsEl.scrollWidth>tabsEl.clientWidth){tabsEl.scrollTo({left:tabs[i].parentNode.offsetLeft-12,behavior:reduce?'auto':'smooth'})}
+    toggle.textContent=auto?'หยุดเลื่อนอัตโนมัติ':'เล่นต่ออัตโนมัติ';
+    toggle.setAttribute('aria-pressed',auto?'false':'true');
+    restart();
+  }
+  deck.querySelector('.prev').addEventListener('click',function(){auto=false;go(i-1)});
+  deck.querySelector('.next').addEventListener('click',function(){auto=false;go(i+1)});
+  toggle.addEventListener('click',function(){auto=!auto;go(i)});
+  deck.addEventListener('mouseenter',function(){held=true;restart()});
+  deck.addEventListener('mouseleave',function(){held=false;restart()});
+  document.addEventListener('visibilitychange',restart);
+  tabsEl.addEventListener('keydown',function(e){
+    var k=e.key,t=null;
+    if(k==='ArrowRight')t=i+1;else if(k==='ArrowLeft')t=i-1;else if(k==='Home')t=0;else if(k==='End')t=slides.length-1;
+    if(t!==null){e.preventDefault();auto=false;go(t);tabs[i].focus()}
+  });
+  var sx=null;
+  deck.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  deck.addEventListener('touchend',function(e){
+    if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;
+    if(Math.abs(dx)>40){auto=false;go(dx<0?i+1:i-1)}
+  },{passive:true});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){offscreen=!es[es.length-1].isIntersecting;restart()},{threshold:.3}).observe(deck);
+  }
+  go(0);
+})();
+</script>
 </body>
 </html>
