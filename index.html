@@ -74,6 +74,12 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.25;margin:0;le
 .facts li+li{position:relative}
 .facts li+li::before{content:"";position:absolute;left:-12px;top:.55em;width:1px;height:.9em;background:var(--rule)}
 .more{font-size:15px}
+.chat{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:620px;margin:36px auto 0;padding:18px 22px;text-align:left;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+.chat h2{font-size:19px}
+.chat p{margin:4px 0 12px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.chat a{display:inline-block;padding:10px 16px;border:1px solid var(--edge);border-radius:8px;color:var(--ink);font:500 15px/1.2 var(--sans);text-decoration:none}
+.chat a:hover{background:var(--sunken)}
+.chat img{flex:none;width:128px;height:128px;border-radius:6px}
 
 /* tour (slideshow) */
 .tour{padding:24px 0 64px}
@@ -160,6 +166,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   .frame{margin:0 -18px;border-radius:0;border-left:0;border-right:0}
   .hero{padding:44px 0 24px}
   .btn{width:100%;justify-content:center;padding:20px 22px}
+  .chat{padding:18px;margin-top:28px}
+  .chat a{display:block;text-align:center;padding:13px 16px}
+  .chat img{display:none}
   .frame .bar{display:none}
   .caption{min-height:9em}
   section.s{padding:48px 0}
@@ -185,6 +194,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 <ul class="facts"><li>สำหรับ Windows 10 / 11</li><li>ไฟล์ประมาณ 120 MB</li><li>ดาวน์โหลดจาก GitHub</li></ul>
 <a class="more" href="#install">ดูวิธีติดตั้ง 3 ขั้นตอน</a>
 </div>
+<aside class="chat" aria-labelledby="chat-h">
+<div>
+<h2 id="chat-h">เข้ากลุ่มชุมชนคนทำบัญชี</h2>
+<p>แลกเปลี่ยนข่าวสาร แชร์ความรู้ และเชื่อมต่อกับเพื่อนร่วมวงการ ผ่าน LINE OpenChat</p>
+<a href="https://line.me/ti/g2/Jh04BNfB0xjLbxyFWopqg3PN6-v4pVk4s1oLsw?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener">เข้าร่วม LINE OpenChat</a>
+</div>
+<img src="line-openchat-qr.svg" width="128" height="128" alt="คิวอาร์โค้ดเข้าร่วม LINE OpenChat">
+</aside>
 </div></div>
 
 <section class="tour" id="tour" aria-label="ตัวอย่างหน้าจอโปรแกรม"><div class="wrap" id="tourwrap">
